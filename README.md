@@ -22,7 +22,7 @@ agy plugin install https://github.com/exa-labs/exa-antigravity-plugin
 gemini extensions install https://github.com/exa-labs/exa-antigravity-plugin
 ```
 
-Start a new session and ask for something that needs the web. The plugin identifier is `exa-web`; its MCP server is named `exa`.
+Start a new session and ask for something that needs the web. The plugin identifier is `exa-web`; its bundled MCP server is configured as `exa`. Antigravity namespaces that server as `exa-web_exa`, while Gemini CLI uses `exa`.
 
 ## Build with what's on the web right now
 
@@ -60,6 +60,31 @@ Exa offers free usage without an API key. To use your own plan and limits, conne
 Open **Customizations → Installed → Exa → Accounts** and select **Sign in**. Complete the browser sign-in and paste the authorization code back into Antigravity if prompted. The bundled server then uses your account; no second server is needed.
 
 Antigravity may require this sign-in before enabling the tools, even though the Exa endpoint supports keyless requests.
+
+### Antigravity CLI
+
+Antigravity CLI syncs installed plugins. To use an API key instead, add a separate server:
+
+```bash
+agy mcp add --header "x-api-key: YOUR_EXA_API_KEY" exa-personal https://mcp.exa.ai/mcp
+```
+
+You can also add this entry to `~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "exa-personal": {
+      "serverUrl": "https://mcp.exa.ai/mcp",
+      "headers": {
+        "x-api-key": "YOUR_EXA_API_KEY"
+      }
+    }
+  }
+}
+```
+
+Antigravity uses `serverUrl` (or `url`), not Gemini CLI's `httpUrl`. This adds a separate server and does not override the bundled one, so both servers' tools are listed. To avoid duplicate tools, disable the plugin itself with `agy plugin disable exa-web`; this also turns off the plugin's skills and rule. Disabling only the bundled `exa-web_exa` server, with `agy mcp disable exa-web_exa` or by setting `"disabled": true` for it in `mcp_config.json`, marks it disabled in `agy mcp list`, but in testing with Antigravity CLI 1.6.7 it still loaded in a new session. The default plugin installation remains available without an API key. Start a new session after changing the configuration, and keep your key out of chat and version control.
 
 ### Gemini CLI
 

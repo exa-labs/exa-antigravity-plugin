@@ -5,7 +5,15 @@ description: "Search the web with Exa and get the content of the best pages back
 
 # Web Search (Exa)
 
-Use the available tool whose name ends with `web_search_exa` (for example, `web_search_exa` or `mcp_exa_web_search_exa`). The client may add a server prefix; match the tool by its name and description. It returns ranked results with ready-to-use content from each page, not just a list of links.
+## Tool discovery
+
+Check both direct tools and deferred MCP tools:
+
+1. **Direct tools**: Use the available tool whose name ends with `web_search_exa` (for example, `web_search_exa`, `mcp_exa_web_search_exa` or `mcp_exa-web_exa_web_search_exa`). The client may add a server prefix; match the tool by its name and description.
+2. **Lazy or deferred tools**: In Antigravity, the bundled server is `exa-web_exa` (a manually configured server may be named `exa`). If the tool is listed as deferred or under `Lazy:`, read its cached schema and invoke it with `call_mcp_tool`, passing that server as `ServerName`, `web_search_exa` as `ToolName`, and the tool input as `Arguments`. Use the equivalent dispatcher if another client defers tool loading.
+
+The search tool returns ranked results with ready-to-use content from each page, not just a list of links.
+
 
 ## When to use
 
@@ -47,4 +55,4 @@ The plugin connects without credentials, so it uses Exa's free rate limits. If a
 
 ## If the tool is missing
 
-Check for client-prefixed names before deciding the tool is missing. If no matching tool is in your tool list, do not answer from memory or fall back to another search tool. Tell the user the Exa plugin's MCP server is not connected and ask them to enable the plugin: in Antigravity, use Customizations > Installed; in Gemini CLI, run `gemini extensions enable exa-web`. Start a new session and check the MCP connection if it is still missing.
+Check for direct tools, client-prefixed names and lazy or deferred MCP tools before deciding the tool is missing. If none of these provide `web_search_exa`, do not answer from memory or fall back to another search tool. Tell the user the Exa plugin's MCP server is not connected and ask them to enable the plugin: in Antigravity, use Customizations > Installed; in Gemini CLI, run `gemini extensions enable exa-web`. See the plugin README for client-specific setup. Start a new session and check the MCP connection if it is still missing.
